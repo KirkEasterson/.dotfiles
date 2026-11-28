@@ -16,9 +16,8 @@
     { "action": "external_directory", "resource": "*", "effect": "ask" },
     { "action": "execute", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "git commit *", "effect": "deny" },
-    { "action": "shell", "resource": "git push *", "effect": "deny" }
-  ]
-  "plugin": [],
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+  ],
   "provider": {
     "ollama": {
       "name": "Ollama",
