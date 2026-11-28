@@ -7,7 +7,11 @@
     "bash": "ask",
     "glob": "ask",
     "edit": "ask",
-    "webfetch": "ask"
+    "webfetch": "ask",
+    "bash": {
+      "git commit *": "deny",
+      "git push *": "deny",
+    },
   },
   "plugin": [],
   "provider": {
