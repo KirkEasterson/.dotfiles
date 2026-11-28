@@ -12,12 +12,11 @@ require("kirk.core.dial")
 require("kirk.core.netrw")
 require("kirk.core.neovide")
 require("kirk.core.session")
+require("kirk.core.undo")
 
 -- TODO: use this once snippet become more mature
 -- require("kirk.core.snippets")
 
--- TODO: use this once I can get exact row and col of last edit
--- require("kirk.core.undo")
 
 -- TODO: use this once I fix the flashing issues
 -- require("kirk.core.cmd-preview")
