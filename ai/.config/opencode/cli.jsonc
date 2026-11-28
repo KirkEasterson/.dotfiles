@@ -4,6 +4,9 @@
     "name": "system"
   },
   "animations": false,
+  "prompt": {
+    "paste": "full"
+  },
   "session": {
     "scrollbar": true,
     "sidebar": "auto"

@@ -18,11 +18,11 @@
     { "action": "shell", "resource": "git commit *", "effect": "deny" },
     { "action": "shell", "resource": "git push *", "effect": "deny" },
   ],
-  "provider": {
+  "providers": {
     "ollama": {
       "name": "Ollama",
-      "npm": "@ai-sdk/openai-compatible",
-      "options": {
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
         "baseURL": "http://localhost:11434/v1",
       },
       "models": {
@@ -41,5 +41,4 @@
       },
     },
   },
-  "experimental": { "disable_paste_summary": true },
 }
