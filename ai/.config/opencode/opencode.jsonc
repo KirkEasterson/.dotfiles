@@ -15,8 +15,15 @@
     { "action": "generate_image", "resource": "*", "effect": "ask" },
     { "action": "external_directory", "resource": "*", "effect": "ask" },
     { "action": "execute", "resource": "*", "effect": "ask" },
-    { "action": "shell", "resource": "git commit *", "effect": "deny" },
-    { "action": "shell", "resource": "git push *", "effect": "deny" },
+
+    { "action": "shell", "resource": "git commit*", "effect": "deny" },
+    { "action": "shell", "resource": "git push*", "effect": "deny" },
+
+    { "action": "shell", "resource": "ansible-playbook*", "effect": "deny" },
+    { "action": "shell", "resource": "terraform apply*", "effect": "deny" },
+    { "action": "shell", "resource": "terraform destroy*", "effect": "deny" },
+    { "action": "shell", "resource": "tofu apply*", "effect": "deny" },
+    { "action": "shell", "resource": "tofu destroy*", "effect": "deny" },
   ],
   "providers": {
     "ollama": {
