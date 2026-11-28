@@ -35,10 +35,6 @@
       "rev": "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
-    "garbage-day.nvim": {
-      "rev": "225b715cf7e502977e5e040219cf5009eed70ee1",
-      "src": "https://github.com/zeioth/garbage-day.nvim"
-    },
     "gitlinker.nvim": {
       "rev": "cc59f732f3d043b626c8702cb725c82e54d35c25",
       "src": "https://github.com/ruifm/gitlinker.nvim"
@@ -47,10 +43,6 @@
       "rev": "a462f416e2ce4744531c6256252dee99a7d34a83",
       "src": "https://github.com/lewis6991/gitsigns.nvim",
       "version": ">=0.0.0"
-    },
-    "highlight-undo.nvim": {
-      "rev": "ee32e12693d70e66f954d09a504a7371d110fc27",
-      "src": "https://github.com/tzachar/highlight-undo.nvim"
     },
     "indent-blankline.nvim": {
       "rev": "fbc6d88222b5f75613cb95a22e89aa2f4e318a81",
