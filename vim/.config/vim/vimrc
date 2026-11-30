@@ -4,6 +4,9 @@ colorscheme basic_dark
 let mapleader=" " " leader is space
 let g:mapleader = "\<Space>"
 
+" non-vi compatibility
+set nocompatible
+
 set path+=** " recursive searching by default
 
 set timeoutlen=1000
