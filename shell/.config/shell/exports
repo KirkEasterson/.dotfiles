@@ -16,6 +16,17 @@ export LESS_TERMCAP_us=$'\E[01;32m'
 
 export GPG_TTY=$(tty)
 
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  case "$TERM" in
+  "xterm-kitty")
+    export TERMINFO="/Applications/kitty.app/Contents/Resources/terminfo"
+    ;;
+  "xterm-ghostty")
+    export TERMINFO="/Applications/Ghostty.app/Contents/Resources/terminfo"
+    ;;
+  esac
+fi
+
 if [ -f "$XDG_CONFIG_HOME/shell/local/exports" ]; then
-	source "$XDG_CONFIG_HOME/shell/local/exports"
+  source "$XDG_CONFIG_HOME/shell/local/exports"
 fi
