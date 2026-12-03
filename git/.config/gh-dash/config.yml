@@ -67,11 +67,11 @@ keybindings:
   prs:
     - key: i
       name: Review
-      command: "tuicr pr {{.PrNumber}}"
+      command: "tmux new-window -n 'review-{{.PrNumber}}' 'tuicr pr {{.PrNumber}}'"
     - key: I
       name: CI/CD
-      command: "gh enhance -R {{.RepoName}} {{.PrNumber}}"
-    - key: O
+      command: "tmux new-window -n 'ci-{{.PrNumber}}' 'gh enhance -R {{.RepoName}} {{.PrNumber}}'"
+    - key: W
       name: Checkout - worktree
       command: "gh pr checkout {{.PrNumber}} --worktree '../{{.BaseRefName}}'"
 theme:
