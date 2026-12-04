@@ -20,7 +20,7 @@
     },
     "cloak.nvim": {
       "rev": "648aca6d33ec011dc3166e7af3b38820d01a71e4",
-      "src": "git@github.com:laytan/cloak.nvim"
+      "src": "https://github.com/laytan/cloak.nvim"
     },
     "conform.nvim": {
       "rev": "3543d000dafbc41cc7761d860cfdb24e82154f75",
@@ -28,12 +28,16 @@
       "version": ">=0.0.0"
     },
     "diffview-plus.nvim": {
-      "rev": "5e8ea53418336be4b9a10600318cae8749063fdb",
+      "rev": "6b51ca09103ca24ad11da718c83800203ab48138",
       "src": "https://github.com/dlyongemallo/diffview-plus.nvim"
     },
     "friendly-snippets": {
       "rev": "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
       "src": "https://github.com/rafamadriz/friendly-snippets"
+    },
+    "garbage-day.nvim": {
+      "rev": "225b715cf7e502977e5e040219cf5009eed70ee1",
+      "src": "https://github.com/zeioth/garbage-day.nvim"
     },
     "gitlinker.nvim": {
       "rev": "cc59f732f3d043b626c8702cb725c82e54d35c25",
@@ -44,8 +48,12 @@
       "src": "https://github.com/lewis6991/gitsigns.nvim",
       "version": ">=0.0.0"
     },
+    "highlight-undo.nvim": {
+      "rev": "ee32e12693d70e66f954d09a504a7371d110fc27",
+      "src": "https://github.com/tzachar/highlight-undo.nvim"
+    },
     "indent-blankline.nvim": {
-      "rev": "fbc6d88222b5f75613cb95a22e89aa2f4e318a81",
+      "rev": "241f445e6b6e71880a5c535d450e36d9e85c9f61",
       "src": "https://github.com/lukas-reineke/indent-blankline.nvim",
       "version": ">=0.0.0"
     },
@@ -104,7 +112,7 @@
       "version": ">=0.0.0"
     },
     "neogit": {
-      "rev": "0468adaa4af22ede35c0df6bdd81e93a9c217733",
+      "rev": "0288a0fe32bce35f4ea1195f9b546a71c5977a82",
       "src": "https://github.com/NeogitOrg/neogit"
     },
     "neotest": {
@@ -177,7 +185,7 @@
       "version": ">=0.0.0"
     },
     "nvim-treesitter": {
-      "rev": "2d797b8323dc163566f3d7db9e3511af3d5cb637",
+      "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -232,11 +240,11 @@
       "src": "https://github.com/luukvbaal/statuscol.nvim"
     },
     "table-nvim": {
-      "rev": "f86ddece8bb92095e510dc2908937d8ac7a57635",
-      "src": "git@github.com:SCJangra/table-nvim"
+      "rev": "5813faa0c63eae2488584854615e4728d85722ba",
+      "src": "https://github.com/SCJangra/table-nvim"
     },
     "tmux.nvim": {
-      "rev": "5971292e1322c1ae1c305bd6df58e6d1bf7527bb",
+      "rev": "ee875d76f2c06fa36ace1d0bc5fba470ccad80a0",
       "src": "https://github.com/aserowy/tmux.nvim"
     },
     "todo-comments.nvim": {
