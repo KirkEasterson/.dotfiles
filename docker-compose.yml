@@ -17,3 +17,32 @@ services:
     image: registry.gitlab.com/pipeline-components/markdownlint:latest
     volumes:
       - ./:/code:ro
+
+  jsonlint:
+    container_name: jsonlint
+    image: registry.gitlab.com/pipeline-components/jsonlint:latest
+    volumes:
+      - ./:/code:ro
+
+  vale:
+    container_name: vale
+    image: docker.io/grafana/vale:latest
+    volumes:
+      - .:/data/src
+      - ./formatters/.config/vale/.vale.ini:/data/.vale.ini
+      - ./formatters/.config/vale/styles/:/data/styles
+      - /data/src/systemd/.config/systemd/user/default.target.wants/
+      - /data/src/systemd/.config/systemd/user/sockets.target.wants/
+    working_dir: /data
+
+  pylint:
+    container_name: pylint
+    image: registry.gitlab.com/pipeline-components/pylint:0.37.7
+    volumes:
+      - ./:/code:ro
+
+  shellcheck:
+    container_name: shellcheck
+    image: registry.gitlab.com/pipeline-components/shellcheck:edge
+    volumes:
+      - ./:/code:ro

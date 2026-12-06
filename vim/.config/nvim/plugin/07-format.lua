@@ -35,7 +35,7 @@ vim.schedule(function()
       typescript = { "biome", "biome-check", "biome-organize-imports" },
       typescriptreact = { "biome", "biome-check", "biome-organize-imports" },
       typst = { "typstyle", lsp_format = "prefer" },
-      yaml = { "yamlfmt", "prettier" },
+      yaml = { "yamlfmt" },
       zig = { "zigfmt" },
       zsh = { "shfmt" },
     },

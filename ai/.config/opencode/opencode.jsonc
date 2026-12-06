@@ -18,9 +18,12 @@
     { "action": "external_directory", "resource": "*", "effect": "ask" },
     { "action": "execute", "resource": "*", "effect": "ask" },
 
-    { "action": "shell", "resource": "git add*", "effect": "deny" },
-    { "action": "shell", "resource": "git commit*", "effect": "deny" },
-    { "action": "shell", "resource": "git push*", "effect": "deny" },
+    { "action": "shell", "resource": "*git add*", "effect": "deny" },
+    { "action": "shell", "resource": "*git * add*", "effect": "deny" },
+    { "action": "shell", "resource": "*git commit*", "effect": "deny" },
+    { "action": "shell", "resource": "*git * commit*", "effect": "deny" },
+    { "action": "shell", "resource": "*git push*", "effect": "deny" },
+    { "action": "shell", "resource": "*git * push*", "effect": "deny" },
 
     { "action": "shell", "resource": "ansible-playbook*", "effect": "deny" },
     { "action": "shell", "resource": "terraform apply*", "effect": "deny" },

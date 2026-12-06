@@ -24,7 +24,7 @@
   "session": {
     "scrollbar": true,
     "sidebar": "hide",
-    "thinking": "hide",
+    "thinking": "show",
     "markdown": "rendered",
     "submit_scroll": "keep"
   },

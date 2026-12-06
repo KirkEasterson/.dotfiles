@@ -6,11 +6,11 @@
 
 ;;; Code:
 
-(setq custom-file "~/.config/emacs/custom.el")
-(load custom-file 'noerror)
-
 (add-to-list 'custom-theme-load-path "~/.config/emacs/themes/")
 (load-theme 'basic)
+
+(setq custom-file "~/.config/emacs/custom.el")
+(load custom-file 'noerror)
 
 ;; syntax highlighting
 (setq font-lock-maximum-decoration t)
@@ -99,16 +99,15 @@
   (setq which-key-idle-delay 0.3))
 
 (use-package ivy
-  :diminish
+  :ensure t
   :config
-  (ivy-mode 1))
+  (ivy-mode 1)
+  (setq ivy-re-builders-alist '((t . ivy--regex-fuzzy))))
 
 (use-package counsel
-  :bind (("M-x" . counsel-M-x)
-	 ("C-x b" . counsel-ibuffer)
-	 ("C-x C-f" . counsel-find-file)
-	 :map minibuffer-local-map
-	 ("C-r" . 'counsel-minibuffer-history)))
+  :ensure t
+  :config
+  (counsel-mode 1))
 
 ;; project management
 (use-package projectile
@@ -191,16 +190,3 @@
   :ensure t
   :config
   (evil-commentary-mode 1))
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(package-selected-packages
-   '(exec-path-from-shell evil-commentary which-key magit lsp-ui lsp-ivy ivy-rich helpful evil-surround evil-numbers dap-mode counsel)))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )

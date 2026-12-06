@@ -1,9 +1,9 @@
 # vim: filetype=ini
 
 [user]
-	email = kirk.easterson@gmail.com
-	name = Kirk Easterson
 	signingkey = 1C26F04C0686E499
+	name = Kirk Easterson
+	email = kirk.easterson@gmail.com
 [github]
 	user = kirkeasterson
 [url "git@github.com:"]
