@@ -119,7 +119,7 @@ nnoremap <C-l> <C-w>l
 " center results
 nnoremap n nzzzv
 nnoremap N Nzzzv
-nnoremap J mzJ`z
+nnoremap J mjJ`j
 nnoremap <C-i> <C-i>zz
 nnoremap <C-o> <C-o>zz
 nnoremap <C-u> <C-u>zz

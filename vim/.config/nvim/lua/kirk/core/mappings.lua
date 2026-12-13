@@ -121,7 +121,7 @@ util.map("v", "<C-x>", "<C-x>gv")
 -- easier navigation
 util.map("n", "n", "nzzzv")
 util.map("n", "N", "Nzzzv")
-util.map("n", "J", "mzJ`z")
+util.map("n", "J", "mjJ`j")
 
 -- easier yanking/pasting
 util.map("v", "y", "ygv<ESC>") -- keep cursor in same spot when yanking
