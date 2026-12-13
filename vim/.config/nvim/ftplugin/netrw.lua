@@ -31,4 +31,4 @@ vim.keymap.set("n", "%", function()
       vim.cmd("edit " .. escaped)
     end
   end
-end, { buffer = true, silent = true, noremap = true, desc = "Create file in previous window" })
+end, { buf = true, silent = true, noremap = true, desc = "Create file in previous window" })

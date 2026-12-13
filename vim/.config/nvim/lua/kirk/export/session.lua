@@ -7,7 +7,7 @@ local function encode(str)
   end
   -- include periods to avoid path traversal
   -- uppercase encodings for readability
-  return vim.uri_encode(str, "rfc2732"):gsub("%.", "%%2e"):gsub("%%%x%x", string.upper)
+  return vim.uri.encode(str, "rfc2732"):gsub("%.", "%%2e"):gsub("%%%x%x", string.upper)
 end
 
 local vim_escape = function(str)

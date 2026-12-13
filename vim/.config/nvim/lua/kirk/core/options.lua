@@ -76,7 +76,7 @@ vim.o.lazyredraw = true
 
 vim.opt.title = true
 vim.opt.titlelen = 0
-vim.opt.titlestring = "nvim - %{substitute(getcwd(), $HOME, '~', '')}"
+vim.opt.titlestring = "nvim - %{substitute(getcwd(), expand('~'), '~', '')}"
 
 vim.opt.winbar = "%{%v:lua.require('util').winbar()%}"
 vim.api.nvim_set_hl(0, "Winbar", { bg = "#0000FF", fg = "#FFFFFF", cterm = { underline = true } })
