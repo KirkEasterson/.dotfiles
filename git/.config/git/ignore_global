@@ -11,6 +11,7 @@ shell/.config/shell/local/
 **/*.pyo
 **/.vscode
 **/.idea
+**/.cmage
 
 ### Vim ###
 # Swap
