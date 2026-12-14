@@ -28,7 +28,7 @@
       "version": ">=0.0.0"
     },
     "diffview-plus.nvim": {
-      "rev": "6b51ca09103ca24ad11da718c83800203ab48138",
+      "rev": "fc4438ab0be5a9c0f7d7e739be065a6ba73e0d39",
       "src": "https://github.com/dlyongemallo/diffview-plus.nvim"
     },
     "friendly-snippets": {
@@ -71,7 +71,7 @@
       "src": "https://github.com/brianhuster/live-preview.nvim"
     },
     "lua-json5": {
-      "rev": "713407f19e6155579a6594d56e6cfe616fddb39c",
+      "rev": "0e6754b10d5d41fa5025abb898679ce978423ee2",
       "src": "https://github.com/Joakker/lua-json5"
     },
     "luvit-meta": {
@@ -116,9 +116,8 @@
       "src": "https://github.com/NeogitOrg/neogit"
     },
     "neotest": {
-      "rev": "1c529a1ef9c82e8131e872368415cecc2bb86ea2",
-      "src": "https://github.com/nvim-neotest/neotest",
-      "version": ">=0.0.0"
+      "rev": "27bf921498043f7ecd821d6db68d05de244bbd02",
+      "src": "https://github.com/nvim-neotest/neotest"
     },
     "neotest-golang": {
       "rev": "05cd7bf89a146cf1fa2848a9fe277a1e68a3a51d",
@@ -156,11 +155,11 @@
       "src": "https://github.com/theHamsta/nvim-dap-virtual-text"
     },
     "nvim-lint": {
-      "rev": "6bf29b9dbdad60b38b489b23309c22ba6d4c915a",
+      "rev": "232133d6aac0863e839abd81260c37da4c03f051",
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lsp-file-operations": {
-      "rev": "cc413dff5d0e24c8581c8f398796646fe9956216",
+      "rev": "a27feea8ca68f3b6e3851047fc58a9acf9f75c53",
       "src": "https://github.com/antosha417/nvim-lsp-file-operations",
       "version": ">=0.0.0"
     },
@@ -170,9 +169,8 @@
       "version": ">=0.0.0"
     },
     "nvim-nio": {
-      "rev": "21f5324bfac14e22ba26553caf69ec76ae8a7662",
-      "src": "https://github.com/nvim-neotest/nvim-nio",
-      "version": ">=0.0.0"
+      "rev": "edcc181a875301dd21840189aa2f2f9ad69fc172",
+      "src": "https://github.com/nvim-neotest/nvim-nio"
     },
     "nvim-surround": {
       "rev": "2e93e154de9ff326def6480a4358bfc149d5da2c",
@@ -185,7 +183,7 @@
       "version": ">=0.0.0"
     },
     "nvim-treesitter": {
-      "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
+      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -231,7 +229,7 @@
       "version": ">=0.0.0"
     },
     "snacks.nvim": {
-      "rev": "e6fd58c82f2f3fcddd3fe81703d47d6d48fc7b9f",
+      "rev": "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
       "src": "https://github.com/folke/snacks.nvim",
       "version": ">=0.0.0"
     },
