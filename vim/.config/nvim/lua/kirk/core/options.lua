@@ -75,8 +75,6 @@ local session_opts = {
 }
 vim.o.sessionoptions = table.concat(session_opts, ",")
 
-vim.o.lazyredraw = true
-
 vim.opt.title = true
 vim.opt.titlelen = 0
 vim.opt.titlestring = "nvim - %{substitute(getcwd(), expand('~'), '~', '')}"
@@ -91,16 +89,18 @@ vim.api.nvim_set_hl(0, "WinSeparator", {
   bold = true,
 })
 
-vim.opt.spell = true
-vim.opt.spelllang = {
-  "en_us",
-  -- "sv",
-  "nb",
-}
-vim.api.nvim_set_hl(0, "SpellBad", { cterm = { undercurl = true } })
-vim.api.nvim_set_hl(0, "SpellCap", { cterm = { undercurl = true } })
-vim.api.nvim_set_hl(0, "SpellRare", { cterm = { undercurl = true } })
-vim.api.nvim_set_hl(0, "SpellLocal", { cterm = { undercurl = true } })
+vim.schedule(function()
+  vim.opt.spell = true
+  vim.opt.spelllang = {
+    "en_us",
+    -- "sv",
+    "nb",
+  }
+  vim.api.nvim_set_hl(0, "SpellBad", { cterm = { undercurl = true } })
+  vim.api.nvim_set_hl(0, "SpellCap", { cterm = { undercurl = true } })
+  vim.api.nvim_set_hl(0, "SpellRare", { cterm = { undercurl = true } })
+  vim.api.nvim_set_hl(0, "SpellLocal", { cterm = { undercurl = true } })
+end)
 
 vim.opt.number = true -- show line numbers
 vim.opt.relativenumber = true -- show relative line numbers

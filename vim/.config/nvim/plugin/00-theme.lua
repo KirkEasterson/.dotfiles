@@ -1,8 +1,5 @@
 vim.pack.add({
   "https://github.com/Tsuzat/NeoSolarized.nvim",
-  { src = "https://github.com/nvim-mini/mini.icons", version = vim.version.range("*") },
-  "https://github.com/NvChad/nvim-colorizer.lua",
-  { src = "https://github.com/lukas-reineke/indent-blankline.nvim", version = vim.version.range("*") },
 })
 
 require("NeoSolarized").setup({
@@ -27,49 +24,57 @@ require("NeoSolarized").setup({
 
 vim.cmd.colorscheme("NeoSolarized")
 
-local mini_icons = require("mini.icons")
-mini_icons.setup()
-mini_icons.mock_nvim_web_devicons()
+vim.schedule(function()
+  vim.pack.add({
+    { src = "https://github.com/nvim-mini/mini.icons", version = vim.version.range("*") },
+    "https://github.com/NvChad/nvim-colorizer.lua",
+    { src = "https://github.com/lukas-reineke/indent-blankline.nvim", version = vim.version.range("*") },
+  })
 
-require("colorizer").setup({
-  user_default_options = {
-    RGB = true, -- #f0f
-    RRGGBB = true, -- #ff00ff
-    names = false, -- Magenta
-    RRGGBBAA = true, -- #ff00ffff
-    rgb_fn = true, -- rgb(255, 0, 255) and rgba(255, 0, 255, 0.75)
-    hsl_fn = false, -- hsl(300, 100%, 50%) and hsla(300, 100%, 50%, 0.75)
-    mode = "background",
-  },
-})
+  local mini_icons = require("mini.icons")
+  mini_icons.setup()
+  mini_icons.mock_nvim_web_devicons()
 
-require("ibl").setup({
-  debounce = 50,
-  indent = {
-    char = "▏",
-    tab_char = "▏",
-    smart_indent_cap = true,
-    repeat_linebreak = true, -- requires > nvim 0.10
-  },
-  whitespace = {
-    remove_blankline_trail = false,
-  },
-  scope = {
-    enabled = false,
-    char = "▍",
-    show_start = true,
-    show_end = true,
-  },
-  exclude = {
-    filetypes = {
-      "NvimTree",
-      "checkhealth",
-      "dashboard",
-      "gitcommit",
-      "help",
-      "lspinfo",
-      "man",
-      "neogitstatus",
+  require("colorizer").setup({
+    user_default_options = {
+      RGB = true, -- #f0f
+      RRGGBB = true, -- #ff00ff
+      names = false, -- Magenta
+      RRGGBBAA = true, -- #ff00ffff
+      rgb_fn = true, -- rgb(255, 0, 255) and rgba(255, 0, 255, 0.75)
+      hsl_fn = false, -- hsl(300, 100%, 50%) and hsla(300, 100%, 50%, 0.75)
+      mode = "background",
     },
-  },
-})
+  })
+
+  require("ibl").setup({
+    debounce = 50,
+    indent = {
+      char = "▏",
+      tab_char = "▏",
+      smart_indent_cap = true,
+      repeat_linebreak = true, -- requires > nvim 0.10
+    },
+    whitespace = {
+      remove_blankline_trail = false,
+    },
+    scope = {
+      enabled = false,
+      char = "▍",
+      show_start = true,
+      show_end = true,
+    },
+    exclude = {
+      filetypes = {
+        "NvimTree",
+        "checkhealth",
+        "dashboard",
+        "gitcommit",
+        "help",
+        "lspinfo",
+        "man",
+        "neogitstatus",
+      },
+    },
+  })
+end)

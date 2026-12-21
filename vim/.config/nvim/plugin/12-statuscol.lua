@@ -2,17 +2,7 @@ vim.pack.add({
   -- ALREADY LOADED DEPENDENCIES
   -- "https://github.com/lewis6991/gitsigns.nvim"
 
-  { src = "https://github.com/kevinhwang91/promise-async", version = vim.version.range("*") },
-  { src = "https://github.com/kevinhwang91/nvim-ufo", version = vim.version.range("*") },
   "https://github.com/luukvbaal/statuscol.nvim",
-})
-
-vim.api.nvim_set_hl(0, "FoldColumn", { fg = "#888888" })
-
-require("ufo").setup({
-  provider_selector = function(bufnr, filetype, buftype)
-    return { "lsp" }
-  end,
 })
 
 local builtin = require("statuscol.builtin")
@@ -88,3 +78,17 @@ require("statuscol").setup({
     },
   },
 })
+
+vim.schedule(function()
+  vim.pack.add({
+    { src = "https://github.com/kevinhwang91/promise-async", version = vim.version.range("*") },
+    { src = "https://github.com/kevinhwang91/nvim-ufo", version = vim.version.range("*") },
+  })
+  vim.api.nvim_set_hl(0, "FoldColumn", { fg = "#888888" })
+
+  require("ufo").setup({
+    provider_selector = function(bufnr, filetype, buftype)
+      return { "lsp" }
+    end,
+  })
+end)
