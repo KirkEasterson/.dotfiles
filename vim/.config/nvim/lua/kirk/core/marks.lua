@@ -41,7 +41,14 @@ for i = 1, #all_user_marks do
   end, { desc = "Delete mark " .. mark })
 end
 
--- NOTE: for when changing buffers, text, etc
-vim.api.nvim_create_autocmd({ "BufEnter", "TextChanged" }, {
-  callback = update_mark_signs,
+vim.api.nvim_create_autocmd("BufEnter", {
+  callback = update_mark_signs, -- buffer switch: refresh immediately
+})
+
+local refresh_timer = vim.uv.new_timer()
+vim.api.nvim_create_autocmd({ "TextChanged" }, {
+  callback = function()
+    refresh_timer:stop()
+    refresh_timer:start(100, 0, vim.schedule_wrap(update_mark_signs))
+  end,
 })
