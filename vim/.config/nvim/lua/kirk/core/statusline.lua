@@ -105,35 +105,45 @@ local vcs = function()
   })
 end
 
-local lsp = function()
-  local count = {}
-  local levels = {
-    errors = "Error",
-    warnings = "Warn",
-    info = "Info",
-    hints = "Hint",
-  }
+local severity_keys = {
+  [vim.diagnostic.severity.ERROR] = "errors",
+  [vim.diagnostic.severity.WARN] = "warnings",
+  [vim.diagnostic.severity.INFO] = "info",
+  [vim.diagnostic.severity.HINT] = "hints",
+}
+local diag_counts = { errors = 0, warnings = 0, info = 0, hints = 0 }
 
-  for k, level in pairs(levels) do
-    count[k] = vim.tbl_count(vim.diagnostic.get(0, { severity = level }))
+local function refresh_diag_counts(buf)
+  buf = buf or 0
+  for k in pairs(diag_counts) do
+    diag_counts[k] = 0
   end
+  -- single pass instead of four filtered vim.diagnostic.get() calls
+  for _, d in ipairs(vim.diagnostic.get(buf)) do
+    local key = severity_keys[d.severity]
+    if key then
+      diag_counts[key] = diag_counts[key] + 1
+    end
+  end
+end
 
+local lsp = function()
   local errors = ""
   local warnings = ""
   local hints = ""
   local info = ""
 
-  if count["errors"] ~= 0 then
-    errors = " %#LspDiagnosticsSignError# " .. count["errors"]
+  if diag_counts.errors ~= 0 then
+    errors = " %#LspDiagnosticsSignError# " .. diag_counts.errors
   end
-  if count["warnings"] ~= 0 then
-    warnings = " %#LspDiagnosticsSignWarning# " .. count["warnings"]
+  if diag_counts.warnings ~= 0 then
+    warnings = " %#LspDiagnosticsSignWarning# " .. diag_counts.warnings
   end
-  if count["hints"] ~= 0 then
-    hints = " %#LspDiagnosticsSignHint# " .. count["hints"]
+  if diag_counts.hints ~= 0 then
+    hints = " %#LspDiagnosticsSignHint# " .. diag_counts.hints
   end
-  if count["info"] ~= 0 then
-    info = " %#LspDiagnosticsSignInformation# " .. count["info"]
+  if diag_counts.info ~= 0 then
+    info = " %#LspDiagnosticsSignInformation# " .. diag_counts.info
   end
 
   return errors .. warnings .. hints .. info .. "%#Normal#"
@@ -195,6 +205,17 @@ vim.api.nvim_create_autocmd("User", {
   group = group,
   pattern = "GitSignsUpdate",
   command = "redrawstatus",
+})
+
+vim.api.nvim_create_autocmd({ "DiagnosticChanged", "BufEnter" }, {
+  group = group,
+  desc = "Refresh cached diagnostic counts and redraw statusline",
+  callback = function(ev)
+    refresh_diag_counts(ev.buf)
+    if ev.buf == vim.api.nvim_get_current_buf() then
+      vim.cmd("redrawstatus")
+    end
+  end,
 })
 
 vim.o.statusline = "%!v:lua.Statusline.active()"
