@@ -113,25 +113,27 @@ ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
 source <(fzf --zsh)
 
 if [ -f "/opt/google-cloud-cli/completion.zsh.inc" ]; then
-	source "/opt/google-cloud-cli/completion.zsh.inc"
+	zsh-defer 'source "/opt/google-cloud-cli/completion.zsh.inc"'
 fi
 if [ -f "/opt/google-cloud-cli/path.zsh.inc" ]; then
-	source "/opt/google-cloud-cli/path.zsh.inc"
+	zsh-defer 'source "/opt/google-cloud-cli/path.zsh.inc"'
 fi
 if [ -f "${HOME}/google-cloud-sdk/completion.zsh.inc" ]; then
-	source "${HOME}/google-cloud-sdk/completion.zsh.inc"
+	zsh-defer 'source "${HOME}/google-cloud-sdk/completion.zsh.inc"'
 fi
 if [ -f "${HOME}/google-cloud-sdk/path.zsh.inc" ]; then
-	source "${HOME}/google-cloud-sdk/path.zsh.inc"
+	zsh-defer 'source "${HOME}/google-cloud-sdk/path.zsh.inc"'
 fi
 
 if [ -f "${XDG_DATA_HOME}/opam/opam-init/init.sh" ]; then
-	source "${XDG_DATA_HOME}/opam/opam-init/init.sh"
+	zsh-defer 'source "${XDG_DATA_HOME}/opam/opam-init/init.sh"'
 fi
 
-if [ -x "$(command -v wt)" ]; then eval "$(command wt config shell init zsh)"; fi
-if [ -x "$(command -v direnv)" ]; then eval "$(direnv hook zsh)"; fi
-if [ -x "$(command -v zoxide)" ]; then eval "$(zoxide init zsh)"; fi
+if [ -x "$(command -v wt)" ]; then zsh-defer 'eval "$(command wt config shell init zsh)"'; fi
+if [ -x "$(command -v direnv)" ]; then zsh-defer 'eval "$(direnv hook zsh)"'; fi
+if [ -x "$(command -v zoxide)" ]; then zsh-defer 'eval "$(zoxide init zsh)"'; fi
+
+# don't defer starship
 if [ -x "$(command -v starship)" ]; then eval "$(starship init zsh)"; fi
 
 [ -z "${ZPROF}" ] || zprof
