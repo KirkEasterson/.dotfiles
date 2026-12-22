@@ -117,6 +117,7 @@
     "spacing": 10,
   },
   "privacy": {
+    "interval": 5,
     "modules": [
       {
         "type": "screenshare",
@@ -160,16 +161,19 @@
     },
   },
   "cpu": {
+    "interval": 5,
     "format": " {usage:02}%",
     "on-click": "$TERMINAL -e htop",
     "interval": 1,
   },
   "memory": {
+    "interval": 5,
     "format": " {percentage}%",
     "on-click": "$TERMINAL -e htop",
     "interval": 1,
   },
   "temperature": {
+    "interval": 5,
     "critical-threshold": 80,
     "on-click": "$TERMINAL -e htop",
     "interval": 1,
