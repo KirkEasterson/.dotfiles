@@ -4,8 +4,7 @@ vim.opt.smartcase = true
 vim.opt.pumheight = 8
 vim.opt.complete = {
   "o^50", -- omnifunc
-  "t^5", -- tags
-  ".^2", -- currrent buffer
+  ".^2", -- current buffer
   "w^2", -- open windows
 }
 vim.opt.completeopt = {
