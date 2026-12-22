@@ -33,9 +33,6 @@ util.map("n", "<C-d>", "<C-d>zz")
 util.map("n", "<X1Mouse>", "<C-o>")
 util.map("n", "<X2Mouse>", "<C-i>")
 
--- unmap middle-click paste
-util.map("n", "<MiddleMouse>", function() end)
-
 -- faster save and quits
 util.map("n", "<leader>w", "<cmd>silent! write<cr>", { desc = "Save file" })
 util.map("n", "<leader>q", vim.cmd.q, { desc = "Close window" })
