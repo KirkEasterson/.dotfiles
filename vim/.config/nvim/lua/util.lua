@@ -225,10 +225,24 @@ function M.git_default_branch()
   return result
 end
 
-function M.winbar()
+function M._winbar_raw()
   local file_path = vim.api.nvim_eval_statusline(vim.fn.expand("%:."):gsub("/", "  "), { use_winbar = true }).str
   local modified = vim.api.nvim_eval_statusline("%M", { use_winbar = true }).str == "+" and "()" or ""
   return "%#WinBarPath#" .. file_path .. "%*" .. " %#WinBarModified#" .. modified .. "%*"
+end
+
+local winbar_cache = setmetatable({}, { __mode = "k" })
+function M.winbar()
+  local buf = vim.api.nvim_get_current_buf()
+  local name = vim.api.nvim_buf_get_name(buf)
+  local cwd = vim.uv.cwd()
+  local modified = vim.bo[buf].modified
+  local cached = winbar_cache[buf]
+  if not cached or cached.name ~= name or cached.cwd ~= cwd or cached.modified ~= modified then
+    cached = { name = name, cwd = cwd, modified = modified, str = M._winbar_raw() }
+    winbar_cache[buf] = cached
+  end
+  return cached.str
 end
 
 return M
