@@ -48,6 +48,9 @@ for _, v in pairs(disabled_plugins) do
   vim.g["loaded_" .. v] = true
 end
 
+-- disable python black
+vim.g.load_black = 1
+
 -- enable builtin plugins
 local enabled_plugins = {
   "matchbracket",
