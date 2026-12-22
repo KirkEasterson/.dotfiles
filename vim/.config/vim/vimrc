@@ -265,16 +265,13 @@ let g:currentmode = {
     \ 't'  : 'TERMINAL'
     \}
 
-" Function to get the current mode label
-function! GetModeLabel()
-    let l:mode = mode()
-    return get(g:currentmode, l:mode, l:mode)
-endfunction
+let g:mode_label = get(g:currentmode, mode(), mode())
+autocmd ModeChanged * let g:mode_label = get(g:currentmode, mode(), mode())
 
 set statusline= " clear existing statusline
 
 " left side
-set statusline+=%#Visual#\ %{GetModeLabel()}\       " mode
+set statusline+=%#Visual#\ %{g:mode_label}\       " mode
 set statusline+=%#Normal#\ %f\                      " relative path to file
 set statusline+=%#Normal#\ %m%r%w\                  " flags
 
