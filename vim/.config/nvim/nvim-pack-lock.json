@@ -28,7 +28,7 @@
       "version": ">=0.0.0"
     },
     "diffview-plus.nvim": {
-      "rev": "fc4438ab0be5a9c0f7d7e739be065a6ba73e0d39",
+      "rev": "2744746b017a2c0e2e8a29323d616ed551997f54",
       "src": "https://github.com/dlyongemallo/diffview-plus.nvim"
     },
     "friendly-snippets": {
@@ -102,7 +102,7 @@
       "version": ">=0.0.0"
     },
     "mini.icons": {
-      "rev": "e56797f90192d81f1fda02e662fc3e8e3d775027",
+      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
       "src": "https://github.com/nvim-mini/mini.icons",
       "version": ">=0.0.0"
     },
@@ -112,12 +112,13 @@
       "version": ">=0.0.0"
     },
     "neogit": {
-      "rev": "0288a0fe32bce35f4ea1195f9b546a71c5977a82",
+      "rev": "d2e984a303db33cf8575201b6a96e29bf757bbcf",
       "src": "https://github.com/NeogitOrg/neogit"
     },
     "neotest": {
       "rev": "27bf921498043f7ecd821d6db68d05de244bbd02",
-      "src": "https://github.com/nvim-neotest/neotest"
+      "src": "https://github.com/nvim-neotest/neotest",
+      "version": ">=0.0.0"
     },
     "neotest-golang": {
       "rev": "05cd7bf89a146cf1fa2848a9fe277a1e68a3a51d",
@@ -164,13 +165,14 @@
       "version": ">=0.0.0"
     },
     "nvim-lspconfig": {
-      "rev": "4648fd8ba5c678d7e2db75ae44ffac269bb589d8",
+      "rev": "f196f193519c804a86a0bf84d31663c3e80f6625",
       "src": "https://github.com/neovim/nvim-lspconfig",
       "version": ">=0.0.0"
     },
     "nvim-nio": {
       "rev": "edcc181a875301dd21840189aa2f2f9ad69fc172",
-      "src": "https://github.com/nvim-neotest/nvim-nio"
+      "src": "https://github.com/nvim-neotest/nvim-nio",
+      "version": ">=0.0.0"
     },
     "nvim-surround": {
       "rev": "2e93e154de9ff326def6480a4358bfc149d5da2c",
@@ -183,7 +185,7 @@
       "version": ">=0.0.0"
     },
     "nvim-treesitter": {
-      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
+      "rev": "7691d6af4e970f33c80369e25bd151c62b21d04d",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -242,7 +244,7 @@
       "src": "https://github.com/SCJangra/table-nvim"
     },
     "tmux.nvim": {
-      "rev": "ee875d76f2c06fa36ace1d0bc5fba470ccad80a0",
+      "rev": "2c67b5a113457b019c9f7a9383d1b9fb004d9c88",
       "src": "https://github.com/aserowy/tmux.nvim"
     },
     "todo-comments.nvim": {
