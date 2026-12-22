@@ -8,7 +8,7 @@ vim.g.maplocalleader = " " -- secondary prefix key
 -- TODO: figure out why this was needed after upgrading to v0.13
 vim.o.cedit = "<C-F>"
 
-vim.opt.updatetime = 200 -- ms to wait for trigger an event
+vim.opt.updatetime = 1000
 vim.g.timeout = true
 vim.g.ttimeout = true
 vim.g.timeoutlen = 100
