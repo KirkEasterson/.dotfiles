@@ -40,7 +40,6 @@ local load = util.lazy("LazyLint", function()
       "actionlint",
       "ansible_lint",
       "checkmake",
-      "cmakelint",
       "codespell",
       "commitlint",
       "cpplint",

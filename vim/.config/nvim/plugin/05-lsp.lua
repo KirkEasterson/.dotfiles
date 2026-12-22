@@ -34,9 +34,7 @@ local load = util.lazy("LazyLspSetup", function()
       "bashls",
       "buf_ls", -- protobuf
       "clangd",
-      "cmake",
       "cssls",
-      "diagnosticls",
       "docker_compose_language_service",
       "dockerls",
       "eslint",
@@ -49,7 +47,6 @@ local load = util.lazy("LazyLspSetup", function()
       "lua_ls",
       "pyright",
       "regal",
-      "rust_analyzer",
       "sqlls",
       "taplo", -- toml
       "terraformls",
@@ -58,12 +55,12 @@ local load = util.lazy("LazyLspSetup", function()
       "typos_lsp",
       "vale_ls",
       "vimls",
-      "vtsls",
+      "vtsls", -- typescript
       "yamlls",
-      "zls", -- zig
       -- "ocamllsp",
-      -- "rnix", -- nix
+      -- "rust_analyzer",
       -- "texlab",
+      -- "zls", -- zig
     },
   })
 
