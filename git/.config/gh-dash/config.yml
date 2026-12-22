@@ -67,7 +67,7 @@ keybindings:
   prs:
     - key: i
       name: Review
-      command: "tmux new-window -n 'review-{{.PrNumber}}' 'tuicr pr {{.PrNumber}}'"
+      command: "tmux new-window -n 'review-{{.PrNumber}}' 'tuicr pr {{.PrNumber}} -R {{.RepoName}}'"
     - key: I
       name: CI/CD
       command: "tmux new-window -n 'ci-{{.PrNumber}}' 'gh enhance -R {{.RepoName}} {{.PrNumber}}'"
