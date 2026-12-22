@@ -47,6 +47,8 @@ vim.schedule(function()
     linehl = false,
     numhl = false,
     -- word_diff = true,
+    update_debounce = 300,
+    max_file_length = 10000,
     watch_gitdir = {
       follow_files = true,
     },
