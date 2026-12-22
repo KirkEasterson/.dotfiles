@@ -36,6 +36,8 @@ vim.schedule(function()
   mini_icons.mock_nvim_web_devicons()
 
   require("colorizer").setup({
+    debounce_ms = 100,
+    lazy_load = true,
     user_default_options = {
       RGB = true, -- #f0f
       RRGGBB = true, -- #ff00ff
