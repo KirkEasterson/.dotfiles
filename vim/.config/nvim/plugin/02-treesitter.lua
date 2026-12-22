@@ -18,8 +18,6 @@ vim.pack.add({
   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 })
 
-vim.treesitter.language.register("markdown", "octo")
-
 local parsers = {
   "bash",
   "c",
