@@ -58,9 +58,10 @@ set colorcolumn=80 " 80col limit
 set lazyredraw " faster macros
 set noswapfile " disable swap files
 set sessionoptions=buffers,curdir,folds,globals,help,localoptions,options,tabpages,terminal,winpos,winsize,
+
 set nospell
-set spell
 set spelllang=en_us,nb,sv
+autocmd BufReadPost,BufNewFile * if line('$') < 10000 | setlocal spell | endif
 
 set autoread " sync buffers automatically
 
