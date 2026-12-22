@@ -49,7 +49,7 @@ set nowrap " don't wrap lines
 set linebreak " avoid wrapping a line in the middle of a word
 
 syntax on " enable syntax highlighting
-set showmatch " highlight matching [{()}]
+set noshowmatch " don't highlight matching [{()}]
 
 set scrolloff=4 " scroll when x away from edge
 set signcolumn=yes " column for linting
