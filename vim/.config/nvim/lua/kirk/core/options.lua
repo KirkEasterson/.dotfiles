@@ -89,18 +89,23 @@ vim.api.nvim_set_hl(0, "WinSeparator", {
   bold = true,
 })
 
-vim.schedule(function()
-  vim.opt.spell = true
-  vim.opt.spelllang = {
-    "en_us",
-    -- "sv",
-    "nb",
-  }
-  vim.api.nvim_set_hl(0, "SpellBad", { cterm = { undercurl = true } })
-  vim.api.nvim_set_hl(0, "SpellCap", { cterm = { undercurl = true } })
-  vim.api.nvim_set_hl(0, "SpellRare", { cterm = { undercurl = true } })
-  vim.api.nvim_set_hl(0, "SpellLocal", { cterm = { undercurl = true } })
-end)
+vim.opt.spelllang = {
+  "en_us",
+  -- "sv",
+  "nb",
+}
+vim.api.nvim_set_hl(0, "SpellBad", { cterm = { undercurl = true } })
+vim.api.nvim_set_hl(0, "SpellCap", { cterm = { undercurl = true } })
+vim.api.nvim_set_hl(0, "SpellRare", { cterm = { undercurl = true } })
+vim.api.nvim_set_hl(0, "SpellLocal", { cterm = { undercurl = true } })
+
+vim.api.nvim_create_autocmd("BufReadPost", {
+  callback = function()
+    if vim.api.nvim_buf_line_count(0) > 10000 then
+      vim.opt_local.spell = false
+    end
+  end,
+})
 
 vim.opt.number = true -- show line numbers
 vim.opt.relativenumber = true -- show relative line numbers
