@@ -126,7 +126,7 @@ vim.opt.belloff = "esc"
 
 vim.opt.hidden = true -- Enable background buffers
 vim.opt.history = 100 -- Remember N lines in history
-vim.opt.lazyredraw = false
+vim.opt.lazyredraw = true
 
 vim.opt.syntax = "enable" -- show syntax highlighting
 vim.opt.showmatch = true -- highlight matching brackets
