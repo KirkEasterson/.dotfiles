@@ -51,6 +51,7 @@ local modes = {
   ["t"] = { label = "TERMINAL", bg = mode_hls.misc.bg, fg = mode_hls.misc.fg },
 }
 
+local last_mode_label = nil
 local mode = function()
   local current_mode = vim.api.nvim_get_mode().mode
   local mode_info = modes[current_mode]
@@ -58,7 +59,10 @@ local mode = function()
     return current_mode
   end
 
-  vim.api.nvim_set_hl(0, "StatusMode", { fg = mode_info.fg, bg = mode_info.bg, bold = true })
+  if mode_info.label ~= last_mode_label then
+    last_mode_label = mode_info.label
+    vim.api.nvim_set_hl(0, "StatusMode", { fg = mode_info.fg, bg = mode_info.bg, bold = true })
+  end
 
   return string.format(" %s ", mode_info.label):upper() .. "%#Normal#"
 end
