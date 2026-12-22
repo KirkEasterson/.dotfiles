@@ -6,12 +6,6 @@ source "$XDG_CONFIG_HOME/shell/exports"
 source "$XDG_CONFIG_HOME/shell/aliases"
 source "$XDG_CONFIG_HOME/shell/functions"
 
-if [[ "$OSTYPE" == "linux-gnu"* ]]; then
-  eval "$(keychain add --eval --immediate --nocolor --quick --quiet --timeout 60 --ignore-missing --absolute --dir ${XDG_RUNTIME_DIR}/keychain id_ed25519_codeberg id_ed25519_github)"
-elif [[ "$OSTYPE" == "darwin"* ]]; then
-  ssh-add --apple-load-keychain -q
-fi
-
 if [ -f '/home/linuxbrew/.linuxbrew/bin/brew' ]; then # linux
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 elif [ -f '/opt/homebrew/bin/brew' ]; then # macos
