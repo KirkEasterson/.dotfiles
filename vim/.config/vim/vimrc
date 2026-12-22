@@ -35,7 +35,7 @@ if !has('nvim') | set viminfofile=$XDG_STATE_HOME/vim/viminfo | endif
 set updatetime=400
 
 set completeopt=menu,menuone,noselect,fuzzy
-set wildmenu
+set wildmenu " visual autocomplete for command menu
 set number relativenumber " turn hybrid line numbers on
 set cursorline " highlight current line
 set termguicolors
@@ -81,15 +81,12 @@ set shortmess+=IWsA
 let g:highlightedyank_highlight_duration = 100
 
 set mouse=a " enable mouse for scrolling and resizing
-set wildmenu " visual autocomplete for command menu
-set lazyredraw " redraw only when we need to.
 set exrc " use local vimrc, if it exists
 
 set splitright " splits open to the right
 set splitbelow " splits open below
 set splitkeep=cursor " keep cursorline on split resizing
 
-set termguicolors
 let &t_SI = "\e[6 q" " vertical bar in insert mode
 let &t_EI = "\e[2 q" " block in normal mode
 let &t_Cs = "\e[4:3m" " enable undercurl
