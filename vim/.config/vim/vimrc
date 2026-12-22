@@ -9,7 +9,7 @@ set nocompatible
 
 set path+=** " recursive searching by default
 
-set timeoutlen=1000
+set timeoutlen=100
 set ttimeoutlen=0
 
 set runtimepath^=$XDG_CONFIG_HOME/vim
