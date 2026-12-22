@@ -1,11 +1,17 @@
-vim.schedule(function()
-  vim.pack.add({
-    -- ALREADY LOADED DEPENDENCIES
-    -- "https://github.com/nvim-treesitter/nvim-treesitter",
+local util = require("util")
 
-    { src = "https://github.com/windwp/nvim-autopairs", version = vim.version.range("*") },
-    { src = "https://github.com/kylechui/nvim-surround", version = vim.version.range("*") },
-  })
+vim.pack.add({
+  -- ALREADY LOADED DEPENDENCIES
+  -- "https://github.com/nvim-treesitter/nvim-treesitter",
+
+  { src = "https://github.com/windwp/nvim-autopairs", version = vim.version.range("*") },
+  { src = "https://github.com/kylechui/nvim-surround", version = vim.version.range("*") },
+}, { load = false })
+
+-- autopairs only matters in insert mode
+local load = util.lazy("LazyPairs", function()
+  vim.cmd.packadd("nvim-autopairs")
+  vim.cmd.packadd("nvim-surround")
 
   local autopairs = require("nvim-autopairs")
   local rule = require("nvim-autopairs.rule")
@@ -79,3 +85,5 @@ vim.schedule(function()
     },
   })
 end)
+
+vim.api.nvim_create_autocmd("InsertEnter", { once = true, callback = load })

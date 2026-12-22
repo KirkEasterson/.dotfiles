@@ -105,13 +105,20 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-vim.schedule(function()
-  vim.pack.add({
-    { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects", version = "main" },
-    { src = "https://github.com/nvim-treesitter/nvim-treesitter-context", version = vim.version.range("*") },
-    "https://github.com/JoosepAlviste/nvim-ts-context-commentstring",
-    { src = "https://github.com/folke/ts-comments.nvim", version = vim.version.range("*") },
-  })
+local util = require("util")
+
+vim.pack.add({
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects", version = "main" },
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter-context", version = vim.version.range("*") },
+  "https://github.com/JoosepAlviste/nvim-ts-context-commentstring",
+  { src = "https://github.com/folke/ts-comments.nvim", version = vim.version.range("*") },
+}, { load = false })
+
+local load_extras = util.lazy("LazyTsExtras", function()
+  vim.cmd.packadd("nvim-treesitter-textobjects")
+  vim.cmd.packadd("nvim-treesitter-context")
+  vim.cmd.packadd("nvim-ts-context-commentstring")
+  vim.cmd.packadd("ts-comments.nvim")
 
   require("treesitter-context").setup({
     mode = "topline",
@@ -291,3 +298,5 @@ vim.schedule(function()
     )
   end)
 end)
+
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufEnter" }, { once = true, callback = load_extras })

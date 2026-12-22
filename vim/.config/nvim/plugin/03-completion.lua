@@ -1,3 +1,5 @@
+local util = require("util")
+
 local group = vim.api.nvim_create_augroup("LuasnipSetup", { clear = true })
 vim.api.nvim_create_autocmd("PackChanged", {
   group = group,
@@ -10,17 +12,22 @@ vim.api.nvim_create_autocmd("PackChanged", {
   end,
 })
 
-vim.schedule(function()
-  vim.pack.add({
-    -- lua completion
-    { src = "https://github.com/folke/lazydev.nvim", version = vim.version.range("*") },
-    "https://github.com/Bilal2453/luvit-meta",
-    "https://github.com/gonstoll/wezterm-types",
+vim.pack.add({
+  -- lua completion
+  { src = "https://github.com/folke/lazydev.nvim", version = vim.version.range("*") },
+  "https://github.com/Bilal2453/luvit-meta",
+  "https://github.com/gonstoll/wezterm-types",
 
-    -- snippets
-    "https://github.com/rafamadriz/friendly-snippets",
-    { src = "https://github.com/L3MON4D3/LuaSnip", version = vim.version.range("*") },
-  })
+  -- snippets
+  "https://github.com/rafamadriz/friendly-snippets",
+  { src = "https://github.com/L3MON4D3/LuaSnip", version = vim.version.range("*") },
+}, { load = false })
+
+-- lazydev only matters when editing lua files
+local load_lazydev = util.lazy("LazyLazydev", function()
+  vim.cmd.packadd("lazydev.nvim")
+  vim.cmd.packadd("luvit-meta")
+  vim.cmd.packadd("wezterm-types")
 
   require("lazydev").setup({
     library = {
@@ -29,6 +36,13 @@ vim.schedule(function()
       { path = "nvim-dap-ui" },
     },
   })
+end)
+vim.api.nvim_create_autocmd("FileType", { pattern = "lua", once = true, callback = load_lazydev })
+
+-- snippets are only used in insert mode
+local load_snippets = util.lazy("LazySnippets", function()
+  vim.cmd.packadd("LuaSnip")
+  vim.cmd.packadd("friendly-snippets")
 
   require("luasnip").setup()
   require("luasnip.loaders.from_vscode").lazy_load()
@@ -60,3 +74,4 @@ vim.schedule(function()
     end
   end, { desc = "Snippet - prev choice" })
 end)
+vim.api.nvim_create_autocmd("InsertEnter", { once = true, callback = load_snippets })

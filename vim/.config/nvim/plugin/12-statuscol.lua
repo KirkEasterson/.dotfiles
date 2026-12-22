@@ -79,11 +79,17 @@ require("statuscol").setup({
   },
 })
 
-vim.schedule(function()
-  vim.pack.add({
-    { src = "https://github.com/kevinhwang91/promise-async", version = vim.version.range("*") },
-    { src = "https://github.com/kevinhwang91/nvim-ufo", version = vim.version.range("*") },
-  })
+local util = require("util")
+
+vim.pack.add({
+  { src = "https://github.com/kevinhwang91/promise-async", version = vim.version.range("*") },
+  { src = "https://github.com/kevinhwang91/nvim-ufo", version = vim.version.range("*") },
+}, { load = false })
+
+local load_ufo = util.lazy("LazyUfo", function()
+  vim.cmd.packadd("promise-async")
+  vim.cmd.packadd("nvim-ufo")
+
   vim.api.nvim_set_hl(0, "FoldColumn", { fg = "#888888" })
 
   require("ufo").setup({
@@ -92,3 +98,5 @@ vim.schedule(function()
     end,
   })
 end)
+
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufEnter" }, { once = true, callback = load_ufo })

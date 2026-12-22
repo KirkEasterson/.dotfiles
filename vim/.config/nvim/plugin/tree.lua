@@ -1,10 +1,15 @@
-vim.schedule(function()
-  vim.pack.add({
-    -- ALREADY LOADED DEPENDENCIES
-    -- "https://github.com/echasnovski/mini.icons",
+local util = require("util")
 
-    { src = "https://github.com/nvim-tree/nvim-tree.lua", version = vim.version.range("*") },
-  })
+vim.pack.add({
+  -- ALREADY LOADED DEPENDENCIES
+  -- "https://github.com/echasnovski/mini.icons",
+
+  { src = "https://github.com/nvim-tree/nvim-tree.lua", version = vim.version.range("*") },
+}, { load = false })
+
+-- the file tree is only loaded when toggled
+local load = util.lazy("LazyTree", function()
+  vim.cmd.packadd("nvim-tree.lua")
 
   require("nvim-tree").setup({
     on_attach = function(bufnr)
@@ -78,8 +83,9 @@ vim.schedule(function()
       threshold = vim.log.levels.WARN,
     },
   })
-
-  vim.keymap.set({ "n" }, "<leader>e", function()
-    require("nvim-tree.api").tree.toggle()
-  end, { desc = "File tree" })
 end)
+
+vim.keymap.set({ "n" }, "<leader>e", function()
+  load()
+  require("nvim-tree.api").tree.toggle()
+end, { desc = "File tree" })

@@ -24,12 +24,18 @@ require("NeoSolarized").setup({
 
 vim.cmd.colorscheme("NeoSolarized")
 
-vim.schedule(function()
-  vim.pack.add({
-    { src = "https://github.com/nvim-mini/mini.icons", version = vim.version.range("*") },
-    "https://github.com/NvChad/nvim-colorizer.lua",
-    { src = "https://github.com/lukas-reineke/indent-blankline.nvim", version = vim.version.range("*") },
-  })
+local util = require("util")
+
+vim.pack.add({
+  { src = "https://github.com/nvim-mini/mini.icons", version = vim.version.range("*") },
+  "https://github.com/NvChad/nvim-colorizer.lua",
+  { src = "https://github.com/lukas-reineke/indent-blankline.nvim", version = vim.version.range("*") },
+}, { load = false })
+
+local load_extras = util.lazy("LazyThemeExtras", function()
+  vim.cmd.packadd("mini.icons")
+  vim.cmd.packadd("nvim-colorizer.lua")
+  vim.cmd.packadd("indent-blankline.nvim")
 
   local mini_icons = require("mini.icons")
   mini_icons.setup()
@@ -80,3 +86,7 @@ vim.schedule(function()
     },
   })
 end)
+
+-- load once a buffer is shown; BufReadPre fires before FileType for the
+-- initial buffer, BufEnter covers bare `nvim` with no file
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufEnter" }, { once = true, callback = load_extras })

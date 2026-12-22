@@ -7,6 +7,8 @@ vim.g.diffs = {
   },
 }
 
+local util = require("util")
+
 local group = vim.api.nvim_create_augroup("DiffviewSetup", { clear = true })
 vim.api.nvim_create_autocmd("PackChanged", {
   group = group,
@@ -19,19 +21,23 @@ vim.api.nvim_create_autocmd("PackChanged", {
   end,
 })
 
-vim.schedule(function()
-  vim.pack.add({
-    -- ALREADY LOADED DEPENDENCIES
-    -- "https://github.com/folke/snacks.nvim",
-    -- "https://github.com/echasnovski/mini.icons",
-    -- "https://github.com/nvim-lua/plenary.nvim"
+vim.pack.add({
+  -- ALREADY LOADED DEPENDENCIES
+  -- "https://github.com/folke/snacks.nvim",
+  -- "https://github.com/echasnovski/mini.icons",
+  -- "https://github.com/nvim-lua/plenary.nvim"
 
-    "https://github.com/dlyongemallo/diffview-plus.nvim",
-    "https://github.com/ruifm/gitlinker.nvim",
-    { src = "https://github.com/lewis6991/gitsigns.nvim", version = vim.version.range("*") },
-    -- { src = "https://github.com/kirkeasterson/neogit", version = "dev" },
-    "https://github.com/NeogitOrg/neogit",
-  })
+  "https://github.com/dlyongemallo/diffview-plus.nvim",
+  "https://github.com/ruifm/gitlinker.nvim",
+  { src = "https://github.com/lewis6991/gitsigns.nvim", version = vim.version.range("*") },
+  -- { src = "https://github.com/kirkeasterson/neogit", version = "dev" },
+  "https://github.com/NeogitOrg/neogit",
+}, { load = false })
+
+-- gitsigns + gitlinker: needed as soon as a buffer is shown (sign column, <leader>gy)
+local load_git = util.lazy("LazyGit", function()
+  vim.cmd.packadd("gitsigns.nvim")
+  vim.cmd.packadd("gitlinker.nvim")
 
   require("gitlinker").setup({
     mappings = "<leader>gy",
@@ -96,15 +102,27 @@ vim.schedule(function()
   vim.api.nvim_set_hl(0, "GitSignsTopDelete", { fg = "red" })
   vim.api.nvim_set_hl(0, "GitSignsChangeDelete", { fg = "magenta" })
 
-  --- toggle diffview views
-  --- @param open_view function function to open the view
-  local function toggle_view(open_view)
-    if next(require("diffview.lib").views) == nil then
-      open_view()
-    else
-      require("diffview").close()
-    end
-  end
+  vim.keymap.set({ "n" }, "<leader>bt", function()
+    require("gitsigns").toggle_current_line_blame()
+  end, { desc = "Toggle line blame" })
+  vim.keymap.set({ "n" }, "[c", function()
+    require("gitsigns").nav_hunk("prev", { wrap = true, navigation_message = false, target = "all" })
+  end, { desc = "Prev hunk" })
+  vim.keymap.set({ "n" }, "]c", function()
+    require("gitsigns").nav_hunk("next", { wrap = true, navigation_message = false, target = "all" })
+  end, { desc = "Next hunk" })
+  vim.keymap.set({ "n" }, "[C", function()
+    require("gitsigns").nav_hunk("first", { navigation_message = false, target = "all" })
+  end, { desc = "First hunk" })
+  vim.keymap.set({ "n" }, "]C", function()
+    require("gitsigns").nav_hunk("last", { navigation_message = false, target = "all" })
+  end, { desc = "Last hunk" })
+end)
+
+-- neogit + diffview: only loaded when the git UI is actually opened
+local load_git_ui = util.lazy("LazyGitUi", function()
+  vim.cmd.packadd("diffview-plus.nvim")
+  vim.cmd.packadd("neogit")
 
   require("diffview").setup({
     enhanced_diff_hl = true,
@@ -238,44 +256,44 @@ vim.schedule(function()
       neogit.open()
     end,
   })
-
-  vim.keymap.set({ "n" }, "<leader>bt", function()
-    require("gitsigns").toggle_current_line_blame()
-  end, { desc = "Toggle line blame" })
-  vim.keymap.set({ "n" }, "[c", function()
-    require("gitsigns").nav_hunk("prev", { wrap = true, navigation_message = false, target = "all" })
-  end, { desc = "Prev hunk" })
-  vim.keymap.set({ "n" }, "]c", function()
-    require("gitsigns").nav_hunk("next", { wrap = true, navigation_message = false, target = "all" })
-  end, { desc = "Next hunk" })
-  vim.keymap.set({ "n" }, "[C", function()
-    require("gitsigns").nav_hunk("first", { navigation_message = false, target = "all" })
-  end, { desc = "First hunk" })
-  vim.keymap.set({ "n" }, "]C", function()
-    require("gitsigns").nav_hunk("last", { navigation_message = false, target = "all" })
-  end, { desc = "Last hunk" })
-
-  vim.keymap.set({ "n" }, "<leader>dvo", function()
-    toggle_view(function()
-      require("diffview").open({
-        require("util").git_default_branch(),
-        "--untracked-files=no",
-      })
-    end)
-  end, { desc = "Toggle diff view" })
-  vim.keymap.set({ "n" }, "<leader>dvh", function()
-    toggle_view(function()
-      vim.cmd.DiffviewFileHistory("%")
-    end)
-  end, { desc = "Diff view file history" })
-  vim.keymap.set({ "n" }, "<leader>dvH", function()
-    toggle_view(function()
-      require("diffview").file_history(nil, {})
-    end)
-  end, { desc = "Diff view branch history" })
-
-  vim.keymap.set({ "n" }, "<leader>gg", function()
-    -- TODO: make this toggle neogit
-    require("neogit").open()
-  end, { desc = "Neogit" })
 end)
+
+--- toggle diffview views
+--- @param open_view function function to open the view
+local function toggle_view(open_view)
+  if next(require("diffview.lib").views) == nil then
+    open_view()
+  else
+    require("diffview").close()
+  end
+end
+
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufEnter" }, { once = true, callback = load_git })
+
+vim.keymap.set({ "n" }, "<leader>dvo", function()
+  load_git_ui()
+  toggle_view(function()
+    require("diffview").open({
+      require("util").git_default_branch(),
+      "--untracked-files=no",
+    })
+  end)
+end, { desc = "Toggle diff view" })
+vim.keymap.set({ "n" }, "<leader>dvh", function()
+  load_git_ui()
+  toggle_view(function()
+    vim.cmd.DiffviewFileHistory("%")
+  end)
+end, { desc = "Diff view file history" })
+vim.keymap.set({ "n" }, "<leader>dvH", function()
+  load_git_ui()
+  toggle_view(function()
+    require("diffview").file_history(nil, {})
+  end)
+end, { desc = "Diff view branch history" })
+
+vim.keymap.set({ "n" }, "<leader>gg", function()
+  load_git_ui()
+  -- TODO: make this toggle neogit
+  require("neogit").open()
+end, { desc = "Neogit" })

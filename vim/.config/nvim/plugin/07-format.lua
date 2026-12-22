@@ -1,11 +1,16 @@
-vim.schedule(function()
-  vim.pack.add({
-    -- ALREADY LOADED DEPENDENCIES
-    -- "https://github.com/williamboman/mason.nvim",
+local util = require("util")
 
-    { src = "https://github.com/stevearc/conform.nvim", version = vim.version.range("*") },
-    "https://github.com/zapling/mason-conform.nvim",
-  })
+vim.pack.add({
+  -- ALREADY LOADED DEPENDENCIES
+  -- "https://github.com/williamboman/mason.nvim",
+
+  { src = "https://github.com/stevearc/conform.nvim", version = vim.version.range("*") },
+  "https://github.com/zapling/mason-conform.nvim",
+}, { load = false })
+
+local load = util.lazy("LazyFormat", function()
+  vim.cmd.packadd("conform.nvim")
+  vim.cmd.packadd("mason-conform.nvim")
 
   require("conform").setup({
     formatters_by_ft = {
@@ -44,12 +49,16 @@ vim.schedule(function()
   vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
 
   require("mason-conform").setup()
-
-  vim.keymap.set({ "n", "x", "v" }, "<leader>oc", function()
-    require("conform").format({
-      lsp_fallback = true,
-      async = true,
-      timeout_ms = 1000,
-    })
-  end, { desc = "Format" })
 end)
+
+-- load once a buffer is shown so `formatexpr` is always safe to evaluate
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufEnter" }, { once = true, callback = load })
+
+vim.keymap.set({ "n", "x", "v" }, "<leader>oc", function()
+  load()
+  require("conform").format({
+    lsp_fallback = true,
+    async = true,
+    timeout_ms = 1000,
+  })
+end, { desc = "Format" })

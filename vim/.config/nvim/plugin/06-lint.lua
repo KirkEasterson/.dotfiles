@@ -1,11 +1,16 @@
-vim.schedule(function()
-  vim.pack.add({
-    -- ALREADY LOADED DEPENDENCIES
-    -- "https://github.com/williamboman/mason.nvim",
+local util = require("util")
 
-    "https://github.com/mfussenegger/nvim-lint",
-    "https://github.com/rshkarin/mason-nvim-lint", -- TODO: use a version
-  })
+vim.pack.add({
+  -- ALREADY LOADED DEPENDENCIES
+  -- "https://github.com/williamboman/mason.nvim",
+
+  "https://github.com/mfussenegger/nvim-lint",
+  "https://github.com/rshkarin/mason-nvim-lint", -- TODO: use a version
+}, { load = false })
+
+local load = util.lazy("LazyLint", function()
+  vim.cmd.packadd("nvim-lint")
+  vim.cmd.packadd("mason-nvim-lint")
 
   require("lint").linters_by_ft = {
     cpp = { "cpplint" },
@@ -30,23 +35,6 @@ vim.schedule(function()
     ["yaml.ansible"] = { "ansible_lint" },
   }
 
-  vim.api.nvim_create_autocmd({
-    "BufEnter",
-    "BufReadPost",
-    "BufWritePost",
-    "FocusGained",
-    "InsertLeave",
-    "TextChanged",
-  }, {
-    group = vim.api.nvim_create_augroup("lint", {
-      clear = true,
-    }),
-    callback = function()
-      require("lint").try_lint()
-    end,
-    desc = "Lint",
-  })
-
   require("mason-nvim-lint").setup({
     ensure_installed = {
       "actionlint",
@@ -70,7 +58,22 @@ vim.schedule(function()
       "yamllint",
     },
   })
-
-  -- run once on start
-  require("lint").try_lint()
 end)
+
+vim.api.nvim_create_autocmd({
+  "BufEnter",
+  "BufReadPost",
+  "BufWritePost",
+  "FocusGained",
+  "InsertLeave",
+  "TextChanged",
+}, {
+  group = vim.api.nvim_create_augroup("lint", {
+    clear = true,
+  }),
+  callback = function()
+    load()
+    require("lint").try_lint()
+  end,
+  desc = "Lint",
+})

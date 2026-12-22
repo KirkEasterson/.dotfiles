@@ -1,7 +1,11 @@
-vim.schedule(function()
-  vim.pack.add({
-    { src = "https://github.com/codethread/qmk.nvim", version = vim.version.range("*") },
-  })
+local util = require("util")
+
+vim.pack.add({
+  { src = "https://github.com/codethread/qmk.nvim", version = vim.version.range("*") },
+}, { load = false })
+
+local load = util.lazy("LazyQmk", function()
+  vim.cmd.packadd("qmk.nvim")
 
   require("qmk").setup({
     name = "chocofi",
@@ -35,3 +39,5 @@ vim.schedule(function()
     },
   })
 end)
+
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufEnter" }, { once = true, callback = load })

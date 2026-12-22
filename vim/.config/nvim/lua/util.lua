@@ -47,6 +47,26 @@ function M.git_default_branch()
   return result
 end
 
+--- Register `fn` to run exactly once: either when the `User` autocmd
+--- `pattern` fires, or when the returned function is called directly
+--- (e.g. from a keymap). Combine with `vim.pack.add(specs, { load = false })`
+--- and `vim.cmd.packadd()` inside `fn` to lazy-load plugins.
+--- @param pattern string unique lazy-load pattern, e.g. "LazyLoadDap"
+--- @param fn fun() function to run once
+--- @return fun() run idempotent load function
+function M.lazy(pattern, fn)
+  local loaded = false
+  local function run()
+    if loaded then
+      return
+    end
+    loaded = true
+    fn()
+  end
+  vim.api.nvim_create_autocmd("User", { pattern = pattern, once = true, callback = run })
+  return run
+end
+
 function M._winbar_raw()
   local file_path = vim.api.nvim_eval_statusline(vim.fn.expand("%:."):gsub("/", "  "), { use_winbar = true }).str
   local modified = vim.api.nvim_eval_statusline("%M", { use_winbar = true }).str == "+" and "()" or ""
