@@ -98,6 +98,9 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = parsers,
   desc = "Enable treesitter highlighting and indentation",
   callback = function()
+    if vim.api.nvim_buf_line_count(0) > 10000 then
+      return
+    end
     vim.treesitter.start()
   end,
 })
