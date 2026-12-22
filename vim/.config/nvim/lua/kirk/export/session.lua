@@ -1,3 +1,5 @@
+local util = require("util")
+
 local sessions_dir = vim.fn.stdpath("data") .. "/sessions"
 vim.fn.mkdir(sessions_dir, "p")
 
@@ -16,17 +18,9 @@ local vim_escape = function(str)
   return vim.fn.shellescape(str, 1):sub(2, -2)
 end
 
-local function get_git_branch()
-  local branch = vim.fn.system("git branch --show-current")
-  if vim.v.shell_error ~= 0 then
-    return nil -- Not a git repository
-  end
-  return vim.trim(branch)
-end
-
 local get_session_filepath = function()
   local cwd = vim.uv.cwd()
-  local git_branch = get_git_branch()
+  local git_branch = util.git_branch(cwd)
   if git_branch ~= nil and git_branch ~= "" then
     cwd = cwd .. "|" .. git_branch
   end

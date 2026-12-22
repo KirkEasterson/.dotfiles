@@ -47,6 +47,76 @@ function M.git_default_branch()
   return result
 end
 
+local function read_file(path)
+  local f = io.open(path, "r")
+  if f == nil then
+    return nil
+  end
+  local content = f:read("*a")
+  f:close()
+  return content
+end
+
+local branch_cache = { dir = nil, branch = nil, valid = false }
+
+--- Get the current git branch by reading .git/HEAD directly,
+--- without spawning a `git` subprocess. Result is cached per directory.
+--- @param dir string? directory to start from, defaults to cwd
+--- @return string? branch name, "" for detached HEAD, nil if not in a git repo
+function M.git_branch(dir)
+  dir = dir or vim.uv.cwd()
+  if branch_cache.valid and branch_cache.dir == dir then
+    return branch_cache.branch
+  end
+
+  local branch
+  -- walk up to find the repo root, like `git rev-parse` does
+  local d = dir
+  while true do
+    local git_path = vim.fs.joinpath(d, ".git")
+    local stat = vim.uv.fs_stat(git_path)
+    if stat then
+      local head_path
+      if stat.type == "directory" then
+        head_path = vim.fs.joinpath(git_path, "HEAD")
+      elseif stat.type == "file" then
+        -- worktree/submodule: .git is a "gitdir: <path>" pointer
+        local content = read_file(git_path)
+        local gitdir = content and content:match("^gitdir:%s*(.-)%s*$")
+        if gitdir then
+          head_path = vim.fs.joinpath(gitdir, "HEAD")
+        end
+      end
+      if head_path then
+        local head = read_file(head_path)
+        branch = (head and head:match("^ref:%s*refs/heads/(.-)%s*$")) or "" -- "" = detached HEAD
+      end
+      break
+    end
+    local parent = vim.fs.dirname(d)
+    if parent == d then
+      break -- reached the filesystem root, not a git repo
+    end
+    d = parent
+  end
+
+  branch_cache = { dir = dir, branch = branch, valid = true }
+  return branch
+end
+
+-- invalidate the branch cache when the cwd or the git HEAD changes
+vim.api.nvim_create_autocmd("DirChanged", {
+  callback = function()
+    branch_cache.valid = false
+  end,
+})
+vim.api.nvim_create_autocmd("User", {
+  pattern = "GitSignsUpdate",
+  callback = function()
+    branch_cache.valid = false
+  end,
+})
+
 --- Register `fn` to run exactly once: either when the `User` autocmd
 --- `pattern` fires, or when the returned function is called directly
 --- (e.g. from a keymap). Combine with `vim.pack.add(specs, { load = false })`

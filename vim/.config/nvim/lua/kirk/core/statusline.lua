@@ -1,3 +1,5 @@
+local util = require("util")
+
 local mode_hls = {
   normal = { bg = "#0000ff", fg = "#ffffff" },
   insert = { bg = "#00ff00", fg = "#000000" },
@@ -79,27 +81,31 @@ end
 vim.api.nvim_set_hl(0, "GitBranch", { fg = "#888888", bg = "#000000" })
 local vcs = function()
   local git_info = vim.b.gitsigns_status_dict
-  if not git_info or git_info.head == "" then
+  local branch_name = vim.b.gitsigns_head
+  if branch_name == nil or branch_name == "" then
+    -- buffers without a file: gitsigns isn't attached, read .git/HEAD directly
+    branch_name = util.git_branch() or ""
+  end
+  if branch_name == "" and git_info == nil then
     return ""
   end
-  local branch_name = vim.b.gitsigns_head -- TODO: make this work when in buffers without a file
   if #branch_name > 30 then
     branch_name = branch_name:sub(1, 29) .. "…"
   end
 
-  local branch = git_info.added and ("%#GitBranch# " .. branch_name .. " ") or ""
-  local added = git_info.added and ("%#GitSignsAdd#+" .. git_info.added .. " ") or ""
-  local changed = git_info.changed and ("%#GitSignsChange#~" .. git_info.changed .. " ") or ""
-  local removed = git_info.removed and ("%#GitSignsDelete#-" .. git_info.removed .. " ") or ""
-  if git_info.added == 0 then
-    added = ""
-  end
-  if git_info.changed == 0 then
-    changed = ""
-  end
-  if git_info.removed == 0 then
-    removed = ""
-  end
+  local branch = branch_name ~= "" and ("%#GitBranch# " .. branch_name .. " ") or ""
+  local added = git_info and git_info.added and git_info.added ~= 0 and ("%#GitSignsAdd#+" .. git_info.added .. " ")
+    or ""
+  local changed = git_info
+      and git_info.changed
+      and git_info.changed ~= 0
+      and ("%#GitSignsChange#~" .. git_info.changed .. " ")
+    or ""
+  local removed = git_info
+      and git_info.removed
+      and git_info.removed ~= 0
+      and ("%#GitSignsDelete#-" .. git_info.removed .. " ")
+    or ""
   return table.concat({
     branch,
     added,
