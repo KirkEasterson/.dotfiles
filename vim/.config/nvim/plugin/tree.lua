@@ -36,7 +36,7 @@ vim.schedule(function()
     view = {
       adaptive_size = false,
       side = "right",
-      signcolumn = "yes",
+      signcolumn = "auto",
       number = false,
       relativenumber = false,
     },
