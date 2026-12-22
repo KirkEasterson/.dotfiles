@@ -32,7 +32,7 @@ set viewdir=$XDG_STATE_HOME/vim/view     | call mkdir(&viewdir,   'p')
 
 if !has('nvim') | set viminfofile=$XDG_STATE_HOME/vim/viminfo | endif
 
-set updatetime=50 " fast update times
+set updatetime=400
 
 set completeopt=menu,menuone,noselect,fuzzy
 set wildmenu
