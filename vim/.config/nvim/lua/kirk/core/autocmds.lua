@@ -10,6 +10,9 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
     if not not vim.g.started_by_firenvim then
       return -- it will save on keypress, so this autocmd is annoying
     end
+    if vim.api.nvim_buf_line_count(0) > 10000 then
+      return
+    end
 
     -- 'substitute' will move the cursor, so we save the position to restore it.
     -- this causes the cursor to flash, which isn't ideal, but it's unavoidable
