@@ -119,7 +119,7 @@ vim.api.nvim_create_autocmd({ "WinEnter" }, {
 })
 
 local reload_file_group = vim.api.nvim_create_augroup("ReloadFile", {})
-vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
+vim.api.nvim_create_autocmd({ "BufEnter" }, {
   desc = "Auto load file changes when focus or buffer is entered",
   group = reload_file_group,
   pattern = "*",
