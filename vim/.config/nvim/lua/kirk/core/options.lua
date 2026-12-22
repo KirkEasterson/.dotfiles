@@ -146,7 +146,6 @@ vim.opt.shiftwidth = 4 -- number of spaces when indenting with <> keys
 vim.opt.mouse = "a" -- enable mouse for scrolling and resizing
 vim.opt.mousehide = true
 vim.opt.mousemodel = "extend" -- don't show right click menu
-vim.opt.mousemoveevent = true
 -- vim.opt.mousesshape = "vs:lrsizing"
 
 vim.opt.nrformats = "alpha,octal,hex,bin"
