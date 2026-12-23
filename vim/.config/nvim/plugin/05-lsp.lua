@@ -1,3 +1,5 @@
+vim.lsp.log.set_level("WARN")
+
 vim.lsp.enable({
   "lua_ls",
   "omnisharp",

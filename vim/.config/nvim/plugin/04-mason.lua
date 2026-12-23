@@ -3,6 +3,7 @@ vim.pack.add({
 })
 
 require("mason").setup({
+  log_level = vim.log.levels.WARN,
   ui = {
     border = "rounded",
     icons = {
