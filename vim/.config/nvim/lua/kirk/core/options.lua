@@ -5,6 +5,8 @@ vim.deprecate = function() end
 vim.g.mapleader = " " -- prefix key
 vim.g.maplocalleader = " " -- secondary prefix key
 
+vim.o.shada = "'50,<10,s5,h" -- smaller shada file
+
 -- TODO: figure out why this was needed after upgrading to v0.13
 vim.o.cedit = "<C-F>"
 
