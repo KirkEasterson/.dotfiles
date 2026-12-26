@@ -5,9 +5,7 @@ on: [push]
 
 jobs:
   install:
-    runs-on: docker
-    container:
-      image: node:26-trixie-slim # needed for actions/checkout
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - run: apt update && apt install -y stow make

@@ -1,0 +1,21 @@
+---
+name: "lint"
+
+on: ["push"]
+
+jobs:
+  lua:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: make lint-lua
+  yaml:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: make lint-yaml
+  markdown:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: make lint-markdown
