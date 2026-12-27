@@ -17,6 +17,5 @@ require("kirk.core.undo")
 -- TODO: use this once snippet become more mature
 -- require("kirk.core.snippets")
 
-
 -- TODO: use this once I fix the flashing issues
 -- require("kirk.core.cmd-preview")
