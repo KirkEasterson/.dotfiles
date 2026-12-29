@@ -11,6 +11,8 @@
     { "action": "shell", "resource": "ls *", "effect": "allow" },
     { "action": "read", "resource": "*.env", "effect": "deny" },
     { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.tfvars", "effect": "deny" },
+    { "action": "read", "resource": "*vault.yml", "effect": "deny" },
     { "action": "read", "resource": "*id_rsa*", "effect": "deny" },
     { "action": "read", "resource": "*credentials*", "effect": "deny" },
 
