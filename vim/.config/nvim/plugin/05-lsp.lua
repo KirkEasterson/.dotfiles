@@ -1,11 +1,3 @@
-vim.lsp.log.set_level("WARN")
-
-vim.lsp.enable({
-  "lua_ls",
-  "omnisharp",
-  "tinymist",
-})
-
 local util = require("util")
 
 vim.pack.add({
