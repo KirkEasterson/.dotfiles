@@ -59,3 +59,8 @@ keybind = ctrl+shift+6=text:\x1b[27;6;54~
 keybind = ctrl+shift+7=text:\x1b[27;6;55~
 keybind = ctrl+shift+8=text:\x1b[27;6;56~
 keybind = ctrl+shift+9=text:\x1b[27;6;63~
+
+keybind = ctrl+shift+h=text:\x1b[27;6;104~
+keybind = ctrl+shift+j=text:\x1b[27;6;106~
+keybind = ctrl+shift+k=text:\x1b[27;6;107~
+keybind = ctrl+shift+l=text:\x1b[27;6;108~
