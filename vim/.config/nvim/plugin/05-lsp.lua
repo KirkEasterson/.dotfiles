@@ -57,19 +57,6 @@ local load = util.lazy("LazyLspSetup", function()
       -- "zls", -- zig
     },
   })
-
-  -- LSP folding
-  local capabilities = vim.lsp.protocol.make_client_capabilities()
-  capabilities.textDocument.foldingRange = {
-    dynamicRegistration = false,
-    lineFoldingOnly = true,
-  }
-  local language_servers = vim.lsp.get_clients()
-  for _, ls in ipairs(language_servers) do
-    require("lspconfig")[ls].setup({
-      capabilities = capabilities,
-    })
-  end
 end)
 
 -- BufReadPre fires before FileType for the initial buffer, so this setup runs

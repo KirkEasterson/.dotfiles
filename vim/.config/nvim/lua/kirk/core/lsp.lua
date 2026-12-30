@@ -6,3 +6,14 @@ vim.lsp.enable({
   "omnisharp",
   "tinymist",
 })
+
+vim.lsp.config("*", {
+  capabilities = {
+    textDocument = {
+      foldingRange = {
+        dynamicRegistration = false,
+        lineFoldingOnly = true,
+      },
+    },
+  },
+})
