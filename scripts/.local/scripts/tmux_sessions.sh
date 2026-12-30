@@ -16,7 +16,11 @@ else
     exit 0
   fi
 
-  session_name=$(echo "$sessions" | fzf --prompt="SESSION: ")
+  session_name=$(echo "$sessions" |
+    fzf \
+      --prompt="SESSION: " \
+      --preview 'tmux capture-pane -ep -t {}' \
+      --preview-window=up:80%)
   if [ -z "$session_name" ]; then
     exit 1
   fi
