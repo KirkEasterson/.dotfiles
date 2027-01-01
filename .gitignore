@@ -45,9 +45,7 @@ firefox/*
 **/vlc/vlc-qt-interface.conf
 
 **/vim/plugged/
-**/vim/autoload/
 
-**/nvim/autoload
 **/nvim/plugged
 **/nvim/db_ui
 
