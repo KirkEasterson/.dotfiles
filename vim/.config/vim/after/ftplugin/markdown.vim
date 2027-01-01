@@ -10,8 +10,7 @@ let g:markdown_toml_frontmatter = 1
 
 setlocal formatoptions=croqnv1j
 
-setlocal conceallevel=2
-setlocal concealcursor=nvic
+setlocal conceallevel=0
 
 setlocal wrap " wrap lines
 setlocal tabstop=2 " number of visual spaces per tab
@@ -24,11 +23,11 @@ setlocal expandtab " use spaces for tabs
 " ===============================================================
 
 " bold
-vnoremap <buffer> <leader>b c*<C-r>"*<Esc>
+vnoremap <buffer> <leader>b c**<C-r>"**<Esc>
 " italic
-vnoremap <buffer> <leader>i c_<C-r>"_<Esc>
+vnoremap <buffer> <leader>i c*<C-r>"*<Esc>
 " strikethrough
-vnoremap <buffer> <leader>s c~<C-r>"~<Esc>
+vnoremap <buffer> <leader>s c~~<c-r>"~~<Esc>
 " monospace
 vnoremap <buffer> <leader>d c`<C-r>"`<Esc>
 " link
