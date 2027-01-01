@@ -62,10 +62,9 @@ build() {
   src="$1"
   target="${today_note_dir}/$(basename "$src" .md).pdf"
 
-  # run in the background
-  # TODO: support emojis
-  pandoc -f gfm -t pdf "${src}" -o "${target}" --pdf-engine=lualatex &
-  disown
+  # https://typst.app/universe/package/cmarker/
+  printf '#import "@preview/cmarker:0.1.10"\n#cmarker.render(read("%s"))' "$src" |
+    typst compile --root / - "$target" & disown
 }
 
 # view the latest note
