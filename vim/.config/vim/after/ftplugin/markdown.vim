@@ -9,8 +9,8 @@ let g:markdown_recommended_style=0
 let g:markdown_toml_frontmatter = 1
 
 setlocal formatoptions=croqnv1j
-
 setlocal conceallevel=0
+setlocal comments=b:*,b:-,b:+,n:>
 
 setlocal wrap " wrap lines
 setlocal tabstop=2 " number of visual spaces per tab
@@ -84,23 +84,23 @@ nnoremap <buffer> <silent> <leader>6 :call <SID>SetHeading(6)<CR>
 function! s:SmartEnter() abort
   let l:line = getline('.')
 
-  " 1. Empty bullet, checkbox, blockquote, or numbered list -> clear the line
+  " clear empty bullet, checkbox, blockquote, or numbered lists
   if l:line =~# '\v^\s*([-*+]\s*(\[[ xX]\])?|>\s*|\d+\.)\s*$'
-    return "\<C-u>"
+    return "\<C-o>0\<C-o>D"
 
-  " 2. Checkbox line with text -> continue with an unchecked checkbox
+  " add checkbox
   elseif l:line =~# '\v^\s*[-*+]\s+\[[ xX]\]\s+.+'
     let l:indent = matchstr(l:line, '^\s*')
     let l:bullet = matchstr(l:line, '\v^\s*\zs[-*+]')
-    return "\<CR>\<C-u>" . l:indent . l:bullet . ' [ ] '
+    return "\<CR>\<C-o>0\<C-o>D" . l:indent . l:bullet . ' [ ] '
 
-  " 3. Numbered list with text -> increment number on the next line
+  " increment numbered lists
   elseif l:line =~# '\v^\s*\d+\.\s+.+'
     let l:indent = matchstr(l:line, '^\s*')
     let l:num = str2nr(matchstr(l:line, '\v^\s*\zs\d+')) + 1
-    return "\<CR>\<C-u>" . l:indent . l:num . '. '
+    return "\<CR>\<C-o>0\<C-o>D" . l:indent . l:num . '. '
 
-  " 4. Standard bullet or blockquote -> let Vim's formatoptions handle it
+  " default formatoptions
   else
     return "\<CR>"
   endif
