@@ -76,3 +76,8 @@ hi StatusLineNC gui=NONE guibg=#000000 guifg=#dadada
 hi Search guibg=#c481ff guifg=#dadada
 hi VertSplit cterm=bold ctermbg=NONE gui=bold guifg=#ffffff guibg=NONE
 hi Visual cterm=bold gui=bold guifg=#ffffff guibg=#0000ff
+
+hi SpellBad cterm=undercurl ctermfg=NONE ctermbg=NONE gui=undercurl guifg=NONE guibg=NONE
+hi SpellCap cterm=undercurl ctermfg=NONE ctermbg=NONE gui=undercurl guifg=NONE guibg=NONE
+hi SpellRare cterm=undercurl ctermfg=NONE ctermbg=NONE gui=undercurl guifg=NONE guibg=NONE
+hi SpellLocal cterm=undercurl ctermfg=NONE ctermbg=NONE gui=undercurl guifg=NONE guibg=NONE
