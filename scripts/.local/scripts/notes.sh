@@ -55,10 +55,10 @@ edit_today() {
   fi
 
   vim \
-    -c "norm Go" \
-    -c "norm Go## ${now}" \
-    -c "norm G2o" \
-    -c "startinsert" "${today_note_file}"
+    -c "call append(line('$'), ['', '## ${now}', '', ''])" \
+    -c 'setlocal nomodified' \
+    -c 'normal! G' \
+    -c 'startinsert' "${today_note_file}"
 }
 
 # build a specified note
