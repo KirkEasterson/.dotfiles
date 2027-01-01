@@ -42,7 +42,16 @@ edit_today() {
 
   # check if file exists
   if [ ! -f "${today_note_file}" ]; then
-    printf "# Notes for %s" "$(date +%Y-%m-%d)" >"${today_note_file}"
+    {
+      printf '%s\n' '---'
+      printf 'title: "Notes for %s"\n' "$(date +%Y-%m-%d)"
+      printf 'author: %s\n' "$USER"
+      printf 'created: %s\n' "$(date '+%Y-%m-%d %H:%M:%S')"
+      printf 'weekday: %s\n' "$(date +%A)"
+      printf 'week: %s\n' "$(date +%V)"
+      printf '%s\n' '---'
+      printf '# Notes for %s\n' "$(date +%Y-%m-%d)"
+    } >"${today_note_file}"
   fi
 
   vim \
@@ -61,10 +70,22 @@ build() {
 
   src="$1"
   target="${today_note_dir}/$(basename "$src" .md).pdf"
+  default_title="Notes for $(basename "$src" .md | sed 's/^note_//')"
 
   # https://typst.app/universe/package/cmarker/
-  printf '#import "@preview/cmarker:0.1.10"\n#cmarker.render(read("%s"))' "$src" |
-    typst compile --root / - "$target" & disown
+  printf '%s\n' \
+    '#import "@preview/cmarker:0.1.10"' \
+    "#let (raw-meta, body) = cmarker.render-with-metadata(read(\"$src\"), metadata-block: \"frontmatter-yaml\")" \
+    '#let meta = if raw-meta == none { (:) } else { raw-meta }' \
+    '#set document(' \
+    "  title: meta.at(\"title\", default: \"$default_title\")," \
+    "  author: (meta.at(\"author\", default: \"$USER\"),)," \
+    '  keywords: ("daily", "notes",),' \
+    '  description: ("daily notes"),' \
+    ')' \
+    '#body' |
+    typst compile --root / - "$target" &
+  disown
 }
 
 # view the latest note
