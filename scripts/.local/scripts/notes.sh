@@ -64,7 +64,7 @@ build() {
 
   # run in the background
   # TODO: support emojis
-  pandoc "${src}" -o "${target}" --pdf-engine=lualatex &
+  pandoc -f gfm -t pdf "${src}" -o "${target}" --pdf-engine=lualatex &
   disown
 }
 
