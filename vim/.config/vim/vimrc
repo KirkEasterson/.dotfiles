@@ -1,6 +1,6 @@
 let s:vimrc_dir = expand('<sfile>:p:h')
 
-for s:module in ['theme', 'options', 'mappings', 'autocmds', 'ctag', 'statusline', 'session']
+for s:module in ['theme', 'options', 'mappings', 'autocmds', 'ctag', 'statusline']
     execute 'source' fnameescape(s:vimrc_dir . '/' . s:module . '.vim')
 endfor
 
