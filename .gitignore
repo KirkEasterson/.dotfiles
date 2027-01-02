@@ -45,9 +45,13 @@ firefox/*
 **/vlc/vlc-qt-interface.conf
 
 **/vim/plugged/
+**/vim/spell/*.add
+**/vim/spell/*.spl
 
 **/nvim/plugged
 **/nvim/db_ui
+**/nvim/spell/*.add
+**/nvim/spell/*.spl
 
 **/emacs/*.~undo-tree~
 **/emacs/*projectile*

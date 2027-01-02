@@ -62,6 +62,7 @@ set sessionoptions=buffers,curdir,folds,globals,help,localoptions,options,tabpag
 
 set nospell
 set spelllang=en_us,nb,sv
+set spellfile=$XDG_DATA_HOME/vim/spell/custom.utf-8.add
 
 set autoread " sync buffers automatically
 
