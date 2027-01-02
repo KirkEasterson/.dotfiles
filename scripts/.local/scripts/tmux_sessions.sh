@@ -8,7 +8,7 @@ else
   sessions=$(tmux list-sessions -F '#{session_name}')
   if [ -n "$TMUX" ]; then # if inside tmux
     curr_session=$(tmux display-message -p '#S')
-    sessions=$(echo "$sessions" | sed "/${curr_session}/d")
+    sessions=$(echo "$sessions" | sed "/^${curr_session}$/d")
   fi
 
   num_sessions=$(echo "$sessions" | sed '/^\s*$/d' | wc -l)
