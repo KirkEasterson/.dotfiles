@@ -72,7 +72,7 @@ if [ "$is_bare_repo" == "true" ]; then
 fi
 
 # create session if it doesn't exist
-tmux has-session -t "$session_name" 2>/dev/null || tmux new-session -d -s "$session_name" -c "$session_path"
+tmux has-session -t "=$session_name" 2>/dev/null || tmux new-session -d -s "$session_name" -c "$session_path"
 
 if [ -n "$TMUX" ]; then # if inside tmux
 	tmux switch-client -t "$session_name"
